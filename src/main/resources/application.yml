@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dispatch-server
+  datasource:
+    url: jdbc:mysql://localhost:3306/dispatch_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+dispatch:
+  jwt:
+    secret: dispatch-jwt-secret-key-change-in-production-2025
+    expire-hours: 72
+  wx:
+    app-id: your-wx-appid
+    app-secret: your-wx-secret
+    dev-skip-phone-api: true
+  cors:
+    allowed-origins: "http://localhost:5173,http://127.0.0.1:5173"
